@@ -12,5 +12,6 @@ let package = Package(
         .target(name: "DualDockCore", path: "Sources/DualDockCore"),
         // The menu bar app: AppKit, Accessibility, Carbon hotkeys, System Events.
         .executableTarget(name: "DualDock", dependencies: ["DualDockCore"], path: "Sources/DualDock"),
+        .testTarget(name: "DualDockCoreTests", dependencies: ["DualDockCore"], path: "Tests/DualDockCoreTests"),
     ]
 )
