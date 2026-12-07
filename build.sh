@@ -1,35 +1,18 @@
 #!/bin/sh
-# Builds DualDock.app into ./build. Pass --install to copy it to /Applications and launch it.
+# Builds DualDock.app into ./build.
+#   ./build.sh            build only
+#   ./build.sh --install  also copy to /Applications and launch
 set -e
 cd "$(dirname "$0")"
+
+swift build -c release
+BIN="$(swift build -c release --show-bin-path)/DualDock"
 
 APP=build/DualDock.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-
-cat > "$APP/Contents/Info.plist" <<'PLIST'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>CFBundleName</key><string>DualDock</string>
-  <key>CFBundleDisplayName</key><string>DualDock</string>
-  <key>CFBundleIdentifier</key><string>local.dualdock.app</string>
-  <key>CFBundleExecutable</key><string>DualDock</string>
-  <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
-  <key>LSMinimumSystemVersion</key><string>13.0</string>
-  <key>LSUIElement</key><true/>
-  <key>NSAppleEventsUsageDescription</key>
-  <string>DualDock uses System Events to move the Dock to the edge you chose for each display.</string>
-</dict>
-</plist>
-PLIST
-
-swiftc -O -swift-version 5 \
-  -target "$(uname -m)-apple-macos13.0" \
-  Sources/main.swift -o "$APP/Contents/MacOS/DualDock"
+cp Support/Info.plist "$APP/Contents/Info.plist"
+cp "$BIN" "$APP/Contents/MacOS/DualDock"
 
 # Sign with a real identity when available so macOS keeps the Accessibility permission across
 # rebuilds (ad-hoc signatures change every build and the permission silently stops working).
