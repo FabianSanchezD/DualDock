@@ -1,6 +1,7 @@
 import Cocoa
 import ApplicationServices
 
+/// Thin wrappers over the Accessibility API for reading and moving other apps' windows.
 enum AX {
     static let systemWide = AXUIElementCreateSystemWide()
 
@@ -55,14 +56,30 @@ enum AX {
         AXUIElementSetAttributeValue(w, kAXSizeAttribute as CFString, sv)
     }
 
-    static func setSize(_ w: AXUIElement, _ size: CGSize) {
-        var s = size
-        if let sv = AXValueCreate(.cgSize, &s) { AXUIElementSetAttributeValue(w, kAXSizeAttribute as CFString, sv) }
-    }
 
     static func isFullScreen(_ w: AXUIElement) -> Bool {
         var v: CFTypeRef?
         guard AXUIElementCopyAttributeValue(w, "AXFullScreen" as CFString, &v) == .success else { return false }
         return (v as? Bool) ?? false
+    }
+
+    /// Every normal, visible window of every regular app (current Space only).
+    static func allStandardWindows() -> [AXUIElement] {
+        var out: [AXUIElement] = []
+        for app in NSWorkspace.shared.runningApplications
+        where app.activationPolicy == .regular && !app.isHidden && app.processIdentifier != getpid() {
+            let ax = AXUIElementCreateApplication(app.processIdentifier)
+            AXUIElementSetMessagingTimeout(ax, 0.25) // never hang on a frozen app
+            var v: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(ax, kAXWindowsAttribute as CFString, &v) == .success,
+                  let wins = v as? [AXUIElement] else { continue }
+            for w in wins {
+                var sub: CFTypeRef?, mini: CFTypeRef?
+                AXUIElementCopyAttributeValue(w, kAXSubroleAttribute as CFString, &sub)
+                AXUIElementCopyAttributeValue(w, kAXMinimizedAttribute as CFString, &mini)
+                if (sub as? String) == kAXStandardWindowSubrole, (mini as? Bool) != true { out.append(w) }
+            }
+        }
+        return out
     }
 }

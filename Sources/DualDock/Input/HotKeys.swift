@@ -1,6 +1,7 @@
 import Carbon.HIToolbox
 import Foundation
 
+/// Global hotkeys via Carbon (needs no extra permission).
 final class HotKeys {
     static let shared = HotKeys()
     private var handlers: [UInt32: () -> Void] = [:]
@@ -18,7 +19,8 @@ final class HotKeys {
         }, 1, &spec, nil, nil)
     }
 
-    func register(key: Int, mods: Int, _ handler: @escaping () -> Void) {
+    func register(_ shortcut: Shortcut, _ handler: @escaping () -> Void) {
+        let key = shortcut.keyCode, mods = shortcut.modifiers
         let id = EventHotKeyID(signature: OSType(0x4444_4B21), id: nextID) // 'DDK!'
         var ref: EventHotKeyRef?
         if RegisterEventHotKey(UInt32(key), UInt32(mods), id, GetApplicationEventTarget(), 0, &ref) == noErr, let ref {

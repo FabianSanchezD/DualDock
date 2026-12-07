@@ -1,7 +1,8 @@
 import Cocoa
 import ApplicationServices
 
-enum PermissionHelper {
+/// Accessibility / Automation permission helpers.
+enum Permissions {
     static func promptAccessibility() {
         let opts = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(opts)

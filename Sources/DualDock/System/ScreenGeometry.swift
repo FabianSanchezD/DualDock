@@ -36,3 +36,14 @@ func screen(forAXRect r: CGRect) -> NSScreen? {
     }
     return best ?? NSScreen.containing(NSPoint(x: cocoa.midX, y: cocoa.midY))
 }
+
+extension NSScreen {
+    /// The display `step` places to the right (+1) or left (-1), wrapping around.
+    func neighbor(step: Int) -> NSScreen? {
+        let screens = NSScreen.screens.sorted {
+            $0.frame.minX != $1.frame.minX ? $0.frame.minX < $1.frame.minX : $0.frame.minY < $1.frame.minY
+        }
+        guard screens.count > 1, let i = screens.firstIndex(of: self) else { return nil }
+        return screens[(i + step + screens.count) % screens.count]
+    }
+}

@@ -1,13 +1,11 @@
 import Cocoa
 
-enum DockEdge: String, CaseIterable {
-    case left, bottom, right
-    var title: String { rawValue.capitalized }
-}
-
+/// What decides which display the Dock should be on.
 enum FollowMode: String {
     case mouse, window
 }
+
+/// User preferences, persisted in UserDefaults.
 
 enum Settings {
     static let d = UserDefaults.standard

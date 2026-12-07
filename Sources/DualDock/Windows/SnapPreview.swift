@@ -1,5 +1,6 @@
 import Cocoa
 
+/// The translucent rectangle shown while dragging, marking where the window will snap.
 final class SnapPreview {
     private let panel: NSPanel
 
