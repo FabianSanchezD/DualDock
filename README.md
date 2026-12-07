@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" width="128" alt="DualDock logo">
+<img src="docs/images/logo.svg?v=2" width="128" alt="DualDock logo">
 
 # DualDock
 
@@ -12,7 +12,7 @@
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<img src="docs/images/hero.svg" alt="Two monitors: the left one with the Dock on the left, the right one with space reserved for the Dock at the bottom" width="100%">
+<img src="docs/images/hero.svg?v=2" alt="Two monitors: the left one with the Dock on the left, the right one with space reserved for the Dock at the bottom" width="100%">
 
 </div>
 
@@ -41,7 +41,7 @@ DualDock fixes both problems. It also has built-in window snapping, so you don't
 
 ### 🖥️ Dock position per monitor
 
-<img src="docs/images/per-display-dock.svg" alt="The Dock moves to the left on monitor 1 and to the bottom on monitor 2" width="100%">
+<img src="docs/images/per-display-dock.svg?v=2" alt="The Dock moves to the left on monitor 1 and to the bottom on monitor 2" width="100%">
 
 - Choose **Left**, **Bottom**, **Right** or **Don't Change** for each display.
 - The Dock follows your **mouse pointer** or your **focused window** (you pick which).
@@ -51,7 +51,7 @@ DualDock fixes both problems. It also has built-in window snapping, so you don't
 
 ### 🪟 Rectangle-style window snapping
 
-<img src="docs/images/snap-zones.svg" alt="Snap areas: edges for halves, top for maximize, corners for quarters, bottom for thirds" width="100%">
+<img src="docs/images/snap-zones.svg?v=2" alt="Snap areas: edges for halves, top for maximize, corners for quarters, bottom for thirds" width="100%">
 
 - **Drag to snap:** drag a window to an edge or corner. A preview shows where it will land, and it snaps when you let go.
 - **Unsnap by dragging:** drag a snapped window away and it returns to its original size, staying under your pointer.
@@ -60,7 +60,7 @@ DualDock fixes both problems. It also has built-in window snapping, so you don't
 
 ### 🚫 The Dock never covers your windows
 
-<img src="docs/images/dock-guard.svg" alt="Without DualDock the Dock covers the window; with DualDock the window stops above the Dock" width="100%">
+<img src="docs/images/dock-guard.svg?v=2" alt="Without DualDock the Dock covers the window; with DualDock the window stops above the Dock" width="100%">
 
 - Each display's Dock edge is **kept free, even while the Dock is on another monitor**. When you switch screens, the Dock appears in empty space instead of on top of your windows.
 - This applies to **every** window, not just ones DualDock snapped. That includes windows you maximized yourself and windows apps sized on their own.
@@ -75,7 +75,7 @@ DualDock fixes both problems. It also has built-in window snapping, so you don't
 
 ### ⚙️ Everything from the menu bar
 
-<img src="docs/images/menu.svg" alt="DualDock's menu: per-display Dock settings, feature toggles, window snapping, launch at login" width="560">
+<img src="docs/images/menu.svg?v=2" alt="DualDock's menu: per-display Dock settings, feature toggles, window snapping, launch at login" width="560">
 
 Every feature can be turned on or off from the menu. DualDock has no settings window and no Dock icon.
 
