@@ -6,20 +6,15 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "images")
 FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 APP_COLORS = ["#0A84FF", "#30D158", "#FF9F0A", "#FF375F", "#BF5AF2", "#64D2FF", "#FFD60A", "#FF453A"]
 ACCENT = "#0A84FF"
+# Flat colors only — no gradients.
+BG = "#0d1117"
+WALL1 = "#2e3a52"  # slate
+WALL2 = "#24474c"  # deep teal
 
 
 def defs():
     return f"""
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b2e"/>
-    </linearGradient>
-    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3a4fd8"/><stop offset="0.55" stop-color="#7b3fd1"/><stop offset="1" stop-color="#d1488f"/>
-    </linearGradient>
-    <linearGradient id="wall2" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1e8a9e"/><stop offset="0.6" stop-color="#2f5bd6"/><stop offset="1" stop-color="#5b3cc4"/>
-    </linearGradient>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/>
     </filter>
@@ -31,7 +26,7 @@ def defs():
 
 
 def svg(w, h, body, bg=True):
-    back = f'<rect width="{w}" height="{h}" rx="18" fill="url(#bg)"/>' if bg else ""
+    back = f'<rect width="{w}" height="{h}" rx="18" fill="{BG}"/>' if bg else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'font-family="{FONT}">{defs()}\n  {back}\n{body}\n</svg>\n')
 
@@ -41,7 +36,7 @@ def text(x, y, s, size=16, fill="#e6edf3", weight=500, anchor="start", opacity=1
             f'text-anchor="{anchor}" fill-opacity="{opacity}">{s}</text>')
 
 
-def monitor(x, y, w, h, wall="url(#wall)", stand=True):
+def monitor(x, y, w, h, wall=WALL1, stand=True):
     """Monitor with bezel + menu bar. Returns (svg, screen rect)."""
     b = 10
     out = [f'<g filter="url(#shadow)">']
@@ -121,7 +116,7 @@ def hero():
     b.append(text(W / 2, 108, "A Dock position for every monitor · Rectangle-style snapping · the Dock never covers your windows",
                   17, "#9da7b8", 500, "middle"))
     m1, s1 = monitor(150, 150, 420, 270)
-    m2, s2 = monitor(630, 150, 420, 270, "url(#wall2)")
+    m2, s2 = monitor(630, 150, 420, 270, WALL2)
     b += [m1, m2]
     # monitor 1: dock on the left (active), two windows tiled leftover area
     sx, sy, sw, sh = s1
@@ -147,7 +142,7 @@ def per_display():
     for r, (num, label, edge, on_first) in enumerate(rows):
         y = 100 + r * 250
         m1, s1 = monitor(250, y, 300, 180, stand=False)
-        m2, s2 = monitor(580, y, 300, 180, "url(#wall2)", stand=False)
+        m2, s2 = monitor(580, y, 300, 180, WALL2, stand=False)
         b += [m1, m2]
         target = s1 if on_first else s2
         b.append(dock(edge, target, n=6, icon=14, pad=5))
@@ -302,9 +297,9 @@ def menu():
 # ── 6. Logo ──────────────────────────────────────────────────────────────────────────────────────
 def logo():
     s = 256
-    b = [f'<rect width="{s}" height="{s}" rx="56" fill="url(#bg)"/>',
-         f'<rect x="22" y="58" width="100" height="74" rx="10" fill="url(#wall)" stroke="#fff" stroke-opacity="0.3" stroke-width="3"/>',
-         f'<rect x="134" y="58" width="100" height="74" rx="10" fill="url(#wall2)" stroke="#fff" stroke-opacity="0.3" stroke-width="3"/>',
+    b = [f'<rect width="{s}" height="{s}" rx="56" fill="{BG}"/>',
+         f'<rect x="22" y="58" width="100" height="74" rx="10" fill="{WALL1}" stroke="#fff" stroke-opacity="0.3" stroke-width="3"/>',
+         f'<rect x="134" y="58" width="100" height="74" rx="10" fill="{WALL2}" stroke="#fff" stroke-opacity="0.3" stroke-width="3"/>',
          f'<rect x="30" y="68" width="14" height="54" rx="4" fill="#fff" fill-opacity="0.85"/>',
          f'<rect x="156" y="116" width="56" height="10" rx="4" fill="#fff" fill-opacity="0.85"/>',
          text(s / 2, 200, "DualDock", 34, "#fff", 800, "middle")]
