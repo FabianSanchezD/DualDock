@@ -1,12 +1,12 @@
 /// Every window layout DualDock can apply, by shortcut, menu or drag-to-snap.
-enum WindowAction: String, CaseIterable {
+public enum WindowAction: String, CaseIterable {
     case leftHalf, rightHalf, topHalf, bottomHalf
     case topLeft, topRight, bottomLeft, bottomRight
     case firstThird, centerThird, lastThird, firstTwoThirds, lastTwoThirds
     case maximize, maximizeHeight, center, restore
     case nextDisplay, previousDisplay
 
-    var title: String {
+    public var title: String {
         switch self {
         case .leftHalf: return "Left Half"
         case .rightHalf: return "Right Half"

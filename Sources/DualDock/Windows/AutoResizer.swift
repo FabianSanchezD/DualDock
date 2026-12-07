@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Watches the focused window; when it's dropped on a different display, rescales it to fit
 /// that display (a maximized window stays maximized).

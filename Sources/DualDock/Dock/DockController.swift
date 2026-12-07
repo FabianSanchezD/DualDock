@@ -1,5 +1,7 @@
 import Foundation
+import DualDockCore
 
+/// Moves the Dock live via System Events (falls back to `defaults` + restarting the Dock).
 final class DockController {
     private(set) var lastApplied: DockEdge?
     private(set) var lastError: String?

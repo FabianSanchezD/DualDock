@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Rectangle-style drag-to-snap: drag a window to a screen edge or corner, see a preview, release to snap.
 final class DragSnapper {

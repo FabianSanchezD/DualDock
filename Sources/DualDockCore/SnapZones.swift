@@ -10,12 +10,12 @@ import CoreGraphics
 ///     │                                │
 ///     └─BL── first │ center │ last ─BR─┘
 ///                  thirds
-enum SnapZones {
-    static let edgeMargin: CGFloat = 5
-    static let cornerSize: CGFloat = 120
+public enum SnapZones {
+    public static let edgeMargin: CGFloat = 5
+    public static let cornerSize: CGFloat = 120
 
     /// `p` is the pointer, `f` the frame of the display it is on.
-    static func action(at p: CGPoint, screen f: CGRect) -> WindowAction? {
+    public static func action(at p: CGPoint, screen f: CGRect) -> WindowAction? {
         let m = edgeMargin, c = cornerSize
         let nearL = p.x <= f.minX + m, nearR = p.x >= f.maxX - m - 1
         let nearT = p.y >= f.maxY - m - 1, nearB = p.y <= f.minY + m

@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Applies layouts to windows and remembers each window's pre-snap frame, so it can be restored
 /// (⌃⌥⌫) or returned to its original size when dragged away.

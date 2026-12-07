@@ -1,4 +1,5 @@
 import Carbon.HIToolbox
+import DualDockCore
 
 /// A global keyboard shortcut (Carbon key code + modifier mask).
 struct Shortcut {

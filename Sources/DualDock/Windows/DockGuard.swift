@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Keeps every window out of the Dock's strip — where the Dock is now, and where it will appear
 /// on each display — so the Dock never covers a window when it moves there.

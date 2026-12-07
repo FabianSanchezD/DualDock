@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// What decides which display the Dock should be on.
 enum FollowMode: String {

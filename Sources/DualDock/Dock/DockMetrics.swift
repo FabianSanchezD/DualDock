@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Live Dock measurements and the Dock-aware usable area of each display.
 enum DockMetrics {

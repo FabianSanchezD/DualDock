@@ -8,6 +8,9 @@ let package = Package(
         .executable(name: "DualDock", targets: ["DualDock"]),
     ],
     targets: [
-        .executableTarget(name: "DualDock", path: "Sources/DualDock"),
+        // Pure geometry: layouts, snap areas, Dock reservation. No AppKit, fully unit-testable.
+        .target(name: "DualDockCore", path: "Sources/DualDockCore"),
+        // The menu bar app: AppKit, Accessibility, Carbon hotkeys, System Events.
+        .executableTarget(name: "DualDock", dependencies: ["DualDockCore"], path: "Sources/DualDock"),
     ]
 )

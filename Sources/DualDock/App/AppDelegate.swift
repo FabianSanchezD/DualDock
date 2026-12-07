@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// Creates the components, wires them together and drives them from one timer.
 final class AppDelegate: NSObject, NSApplicationDelegate {

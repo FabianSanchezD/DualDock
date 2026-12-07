@@ -4,10 +4,10 @@ import CoreGraphics
 ///
 /// All rects share one coordinate space with **y growing downward** (the Accessibility API's
 /// space): `minY` is the top edge, `maxY` the bottom edge.
-enum Layout {
+public enum Layout {
     /// Frame for `action` on a display whose usable area is `v`, for a window currently at `f`.
     /// Returns nil for actions that aren't a fixed layout (restore, moving between displays).
-    static func rect(for action: WindowAction, frame f: CGRect, in v: CGRect) -> CGRect? {
+    public static func rect(for action: WindowAction, frame f: CGRect, in v: CGRect) -> CGRect? {
         let hw = (v.width / 2).rounded(), hh = (v.height / 2).rounded()
 
         switch action {
@@ -36,7 +36,7 @@ enum Layout {
 
     /// Thirds run along the long side of the display (columns on landscape, rows on portrait).
     /// The last segment absorbs rounding so the thirds always fill the area exactly.
-    static func thirds(_ v: CGRect, start: Int, count: Int) -> CGRect {
+    public static func thirds(_ v: CGRect, start: Int, count: Int) -> CGRect {
         let reachesEnd = start + count == 3
         if v.height > v.width {
             let t = (v.height / 3).rounded()
@@ -50,7 +50,7 @@ enum Layout {
 
     /// Maps a frame proportionally from one usable area to another, keeping its relative position
     /// and size. A maximized window stays maximized.
-    static func scaled(_ f: CGRect, from src: CGRect, to dst: CGRect) -> CGRect {
+    public static func scaled(_ f: CGRect, from src: CGRect, to dst: CGRect) -> CGRect {
         if isRoughly(f, src) { return dst }
         let sx = dst.width / src.width, sy = dst.height / src.height
         let r = CGRect(x: dst.minX + (f.minX - src.minX) * sx,
@@ -61,7 +61,7 @@ enum Layout {
 
     /// A window that was at `previous` on `src` got dragged and dropped at `dropped` on `dst`:
     /// scale its size by the ratio between the displays, keep it centred where it was dropped.
-    static func rescaledAfterDrop(previous: CGRect, dropped: CGRect, from src: CGRect, to dst: CGRect) -> CGRect {
+    public static func rescaledAfterDrop(previous: CGRect, dropped: CGRect, from src: CGRect, to dst: CGRect) -> CGRect {
         if isRoughly(previous, src) { return dst }
         let w = previous.width * dst.width / src.width
         let h = previous.height * dst.height / src.height
@@ -70,14 +70,14 @@ enum Layout {
 
     /// When a snapped window starts being dragged it goes back to `originalSize`, keeping the
     /// point under the pointer at the same relative spot of the title bar.
-    static func unsnapped(current: CGRect, originalSize: CGSize, pointerX: CGFloat) -> CGRect {
+    public static func unsnapped(current: CGRect, originalSize: CGSize, pointerX: CGFloat) -> CGRect {
         let rx = (pointerX - current.minX) / max(current.width, 1)
         return CGRect(x: pointerX - rx * originalSize.width, y: current.minY,
                       width: originalSize.width, height: originalSize.height)
     }
 
     /// Shrinks `r` to fit inside `v`, then slides it fully inside.
-    static func clamp(_ r: CGRect, into v: CGRect) -> CGRect {
+    public static func clamp(_ r: CGRect, into v: CGRect) -> CGRect {
         var r = r
         r.size.width = min(r.width, v.width)
         r.size.height = min(r.height, v.height)
@@ -86,7 +86,7 @@ enum Layout {
         return r
     }
 
-    static func isRoughly(_ a: CGRect, _ b: CGRect, tolerance tol: CGFloat = 12) -> Bool {
+    public static func isRoughly(_ a: CGRect, _ b: CGRect, tolerance tol: CGFloat = 12) -> Bool {
         abs(a.minX - b.minX) < tol && abs(a.minY - b.minY) < tol &&
             abs(a.width - b.width) < tol && abs(a.height - b.height) < tol
     }

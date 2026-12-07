@@ -1,17 +1,17 @@
 import CoreGraphics
 
 /// Pure math for keeping the Dock's strip of a display free of windows.
-enum DockReservation {
+public enum DockReservation {
     /// How much room the Dock takes on a display right now, from its frame and visible frame
     /// (Cocoa coordinates). Nil if the Dock isn't on this display.
-    static func dockInset(screen f: CGRect, visible v: CGRect) -> CGFloat? {
+    public static func dockInset(screen f: CGRect, visible v: CGRect) -> CGFloat? {
         let inset = max(v.minX - f.minX, f.maxX - v.maxX, v.minY - f.minY)
         return inset > 0 && inset < 400 ? inset : nil
     }
 
     /// Area windows may use on a display whose Dock edge is `edge`, **even if the Dock is on
     /// another display right now**. Cocoa coordinates (y up).
-    static func usableArea(screen f: CGRect, visible v: CGRect, edge: DockEdge, thickness t: CGFloat) -> CGRect {
+    public static func usableArea(screen f: CGRect, visible v: CGRect, edge: DockEdge, thickness t: CGFloat) -> CGRect {
         let menuBar = f.maxY - v.maxY // the Dock is never on top, so this is just the menu bar
         var r = CGRect(x: f.minX, y: f.minY, width: f.width, height: f.height - menuBar)
         switch edge {
@@ -25,7 +25,7 @@ enum DockReservation {
     /// New frame for a window at `f` that pokes into the Dock strip, or nil if it's fine.
     /// Large windows shrink; small ones slide out of the way. Windows hanging off the display on
     /// purpose are left alone. All rects in Accessibility coordinates (y down).
-    static func fit(_ f: CGRect, usable u: CGRect, screen sf: CGRect) -> CGRect? {
+    public static func fit(_ f: CGRect, usable u: CGRect, screen sf: CGRect) -> CGRect? {
         guard f.width > 50, f.height > 50 else { return nil }
         var r = f
         if r.maxY > u.maxY + 1, r.maxY <= sf.maxY + 2 {            // bottom Dock

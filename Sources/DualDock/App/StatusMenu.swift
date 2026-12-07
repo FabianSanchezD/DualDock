@@ -1,4 +1,5 @@
 import Cocoa
+import DualDockCore
 
 /// The menu bar menu. Rebuilt every time it opens so it always reflects current displays and settings.
 final class StatusMenu: NSObject, NSMenuDelegate {
