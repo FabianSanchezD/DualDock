@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b2e"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a4fd8"/><stop offset="0.55" stop-color="#7b3fd1"/><stop offset="1" stop-color="#d1488f"/>
+    </linearGradient>
+    <linearGradient id="wall2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e8a9e"/><stop offset="0.6" stop-color="#2f5bd6"/><stop offset="1" stop-color="#5b3cc4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#FFD60A" fill-opacity="0.10"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#FFD60A" stroke-opacity="0.55" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="url(#bg)"/>
+<text x="600.0" y="52" font-size="26" fill="#fff" font-weight="700" text-anchor="middle" fill-opacity="1">The Dock never covers your windows</text>
+  <g filter="url(#shadow)">
+  <rect x="302.0" y="400" width="56" height="34" fill="#3b4256"/>
+  <rect x="260.0" y="430" width="140" height="9" rx="4" fill="#4a5168"/>
+  <rect x="110" y="110" width="440" height="290" rx="14" fill="#1f2433" stroke="#3b4256" stroke-width="2"/>
+  <rect x="120" y="120" width="420" height="270" rx="6" fill="url(#wall)"/>
+  <rect x="120" y="120" width="420" height="14" rx="6" fill="#000" fill-opacity="0.28"/>
+  <rect x="120" y="128" width="420" height="6" fill="#000" fill-opacity="0.28"/>
+  <circle cx="132" cy="127" r="3" fill="#fff" fill-opacity="0.85"/>
+  <rect x="144" y="125" width="22" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="176" y="125" width="18" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="208" y="125" width="26" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="240" y="125" width="16" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  </g>
+  <g opacity="1">
+  <rect x="126" y="140" width="408" height="244" rx="8" fill="#f5f6f8"/>
+  <rect x="126" y="140" width="408" height="18" rx="8" fill="#e3e5ea"/>
+  <rect x="126" y="150" width="408" height="8" fill="#e3e5ea"/>
+  <circle cx="137" cy="149" r="3.6" fill="#ff5f57"/>
+  <circle cx="149" cy="149" r="3.6" fill="#febc2e"/>
+  <circle cx="161" cy="149" r="3.6" fill="#28c840"/>
+  <text x="330.0" y="153" font-size="9" fill="#555" text-anchor="middle" font-weight="600">Your App</text>
+  <rect x="138" y="170" width="345.6" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="138" y="186" width="299.52" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="138" y="202" width="253.44" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="138" y="218" width="345.6" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="138" y="234" width="299.52" height="6" rx="3" fill="#c9ced8"/>
+  </g>
+  <rect x="219.0" y="355" width="222" height="30" rx="9" fill="#fff" fill-opacity="0.22" stroke="#fff" stroke-opacity="0.35"/>
+  <rect x="225.0" y="361" width="18" height="18" rx="5" fill="#0A84FF"/>
+  <rect x="249.0" y="361" width="18" height="18" rx="5" fill="#30D158"/>
+  <rect x="273.0" y="361" width="18" height="18" rx="5" fill="#FF9F0A"/>
+  <rect x="297.0" y="361" width="18" height="18" rx="5" fill="#FF375F"/>
+  <rect x="321.0" y="361" width="18" height="18" rx="5" fill="#BF5AF2"/>
+  <rect x="345.0" y="361" width="18" height="18" rx="5" fill="#64D2FF"/>
+  <rect x="369.0" y="361" width="18" height="18" rx="5" fill="#FFD60A"/>
+  <rect x="393.0" y="361" width="18" height="18" rx="5" fill="#FF453A"/>
+  <rect x="417.0" y="361" width="18" height="18" rx="5" fill="#0A84FF"/>
+  <rect x="213.0" y="350" width="234" height="38" rx="10" fill="none" stroke="#FF453A" stroke-width="3"/>
+  <text x="330" y="470" font-size="30" fill="#FF453A" font-weight="800" text-anchor="middle" fill-opacity="1">✗</text>
+  <text x="330" y="505" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle" fill-opacity="1">Without DualDock</text>
+  <g filter="url(#shadow)">
+  <rect x="842.0" y="400" width="56" height="34" fill="#3b4256"/>
+  <rect x="800.0" y="430" width="140" height="9" rx="4" fill="#4a5168"/>
+  <rect x="650" y="110" width="440" height="290" rx="14" fill="#1f2433" stroke="#3b4256" stroke-width="2"/>
+  <rect x="660" y="120" width="420" height="270" rx="6" fill="url(#wall)"/>
+  <rect x="660" y="120" width="420" height="14" rx="6" fill="#000" fill-opacity="0.28"/>
+  <rect x="660" y="128" width="420" height="6" fill="#000" fill-opacity="0.28"/>
+  <circle cx="672" cy="127" r="3" fill="#fff" fill-opacity="0.85"/>
+  <rect x="684" y="125" width="22" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="716" y="125" width="18" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="748" y="125" width="26" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  <rect x="780" y="125" width="16" height="4" rx="2" fill="#fff" fill-opacity="0.55"/>
+  </g>
+  <rect x="660" y="350" width="420" height="40" fill="url(#hatch)"/>
+  <g opacity="1">
+  <rect x="666" y="140" width="408" height="206" rx="8" fill="#f5f6f8"/>
+  <rect x="666" y="140" width="408" height="18" rx="8" fill="#e3e5ea"/>
+  <rect x="666" y="150" width="408" height="8" fill="#e3e5ea"/>
+  <circle cx="677" cy="149" r="3.6" fill="#ff5f57"/>
+  <circle cx="689" cy="149" r="3.6" fill="#febc2e"/>
+  <circle cx="701" cy="149" r="3.6" fill="#28c840"/>
+  <text x="870.0" y="153" font-size="9" fill="#555" text-anchor="middle" font-weight="600">Your App</text>
+  <rect x="678" y="170" width="345.6" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="678" y="186" width="299.52" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="678" y="202" width="253.44" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="678" y="218" width="345.6" height="6" rx="3" fill="#c9ced8"/>
+  <rect x="678" y="234" width="299.52" height="6" rx="3" fill="#c9ced8"/>
+  </g>
+  <rect x="759.0" y="355" width="222" height="30" rx="9" fill="#fff" fill-opacity="0.22" stroke="#fff" stroke-opacity="0.35"/>
+  <rect x="765.0" y="361" width="18" height="18" rx="5" fill="#0A84FF"/>
+  <rect x="789.0" y="361" width="18" height="18" rx="5" fill="#30D158"/>
+  <rect x="813.0" y="361" width="18" height="18" rx="5" fill="#FF9F0A"/>
+  <rect x="837.0" y="361" width="18" height="18" rx="5" fill="#FF375F"/>
+  <rect x="861.0" y="361" width="18" height="18" rx="5" fill="#BF5AF2"/>
+  <rect x="885.0" y="361" width="18" height="18" rx="5" fill="#64D2FF"/>
+  <rect x="909.0" y="361" width="18" height="18" rx="5" fill="#FFD60A"/>
+  <rect x="933.0" y="361" width="18" height="18" rx="5" fill="#FF453A"/>
+  <rect x="957.0" y="361" width="18" height="18" rx="5" fill="#0A84FF"/>
+  <text x="870" y="470" font-size="30" fill="#30D158" font-weight="800" text-anchor="middle" fill-opacity="1">✓</text>
+  <text x="870" y="505" font-size="18" fill="#e6edf3" font-weight="700" text-anchor="middle" fill-opacity="1">With DualDock</text>
+  <text x="330" y="535" font-size="14" fill="#9da7b8" font-weight="500" text-anchor="middle" fill-opacity="1">Window ends up behind the Dock</text>
+  <text x="870" y="535" font-size="14" fill="#9da7b8" font-weight="500" text-anchor="middle" fill-opacity="1">Space for the Dock is kept free, even before the Dock arrives</text>
+</svg>
